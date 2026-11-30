@@ -1,9 +1,26 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import sharp from 'sharp';
 
 const clientDir = resolve('dist/client');
 const readArtifact = (path) => readFileSync(resolve(clientDir, path), 'utf8');
+
+const css = readdirSync(resolve(clientDir, '_astro')).filter((path) => path.endsWith('.css'));
+assert.ok(
+  css.some((path) => /@media\s*\(\s*width\s*>=\s*[\d.]+(?:rem|px|em)\s*\)/.test(readArtifact(`_astro/${path}`))),
+  'built CSS must retain responsive width range queries',
+);
+
+const home = readArtifact('index.html');
+assert.match(home, /<html\b[^>]*\blang="en"/i, 'default HTML must retain a quoted locale attribute');
+assert.match(home, /<link\b[^>]*\bhref="\/favicon\.svg"/i, 'default HTML must link the SVG favicon with quotes');
+assert.match(readArtifact('favicon.svg'), /<svg\b[^>]*\bviewBox="0 0 1024 1024"/, 'SVG favicon must retain its scalable viewport');
+
+const favicon = sharp(resolve(clientDir, 'favicon-96x96.png'));
+const { format, width, height } = await favicon.metadata();
+assert.deepEqual({ format, width, height }, { format: 'png', width: 96, height: 96 }, 'PNG favicon must retain its format and dimensions');
+await favicon.stats(); // Decode the raster, not just its header.
 
 const llms = readArtifact('llms.txt');
 assert.match(llms, /^# .+/m, 'llms.txt must contain a title');

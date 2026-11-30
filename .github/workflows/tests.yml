@@ -15,6 +15,9 @@ jobs:
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
@@ -27,11 +30,68 @@ jobs:
       - name: Verify generated artifacts
         run: npm run check:artifacts
 
+  generated-projects:
+    name: Generated projects (${{ matrix.platform }}, ${{ matrix.template }})
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ matrix.platform }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ubuntu-latest, windows-latest]
+        template: [candidate, released-1.7.6]
+    env:
+      TEMPLATE_SHA: ${{ matrix.template == 'candidate' && github.event.pull_request.head.sha || 'a86060d27d6e2848514489e2081bec258709aa42' }}
+      STARTER_SHA: 9efa2320b1667459ccf656d5b0111562e4413da5
+    steps:
+      - name: Checkout template
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TEMPLATE_SHA }}
+          path: template
+          persist-credentials: false
+      - name: Checkout pinned starter
+        uses: actions/checkout@v7
+        with:
+          repository: peltmonger/create-stardrive
+          ref: ${{ env.STARTER_SHA }}
+          path: starter
+          persist-credentials: false
+      - name: Verify source identities
+        shell: bash
+        run: |
+          test "$(git -C template rev-parse HEAD)" = "$TEMPLATE_SHA"
+          test "$(git -C starter rev-parse HEAD)" = "$STARTER_SHA"
+          git -C template log -1 --format='%H %s'
+          git -C starter log -1 --format='%H %s'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Install starter dependencies
+        working-directory: starter
+        run: npm ci
+      - name: Validate default and trimmed generated projects
+        if: runner.os == 'Linux'
+        working-directory: starter
+        env:
+          STARDRIVE_TEMPLATE_DIR: ${{ github.workspace }}/template
+        run: node scripts/smoke-generated-project.mjs
+      - name: Validate default and trimmed project structure
+        if: runner.os == 'Windows'
+        working-directory: starter
+        env:
+          STARDRIVE_TEMPLATE_DIR: ${{ github.workspace }}/template
+        run: node scripts/smoke-generated-project.mjs --skip-install
+
   pnpm-build:
     name: Build with pnpm
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
         with:
           version: 10.17.1
