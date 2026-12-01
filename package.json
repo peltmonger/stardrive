@@ -76,7 +76,7 @@
     "sanitize-html": "^2.18.2",
     "slot-text": "^0.3.4",
     "tailwindcss": "^4.3.5",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.169.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
