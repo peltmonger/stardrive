@@ -6,7 +6,9 @@ bun.lockb
 
 # Tmp framework files
 .astro
+.cloudflare
 .wrangler
+.dev.vars*
 STARDRIVE_AGENT_MODE.md
 
 # Logs

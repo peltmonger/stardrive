@@ -11,7 +11,7 @@
 # Directories
 .github
 .changeset
+.cloudflare/
 
 # Files
 pnpm-lock.yaml
-worker-configuration.d.ts

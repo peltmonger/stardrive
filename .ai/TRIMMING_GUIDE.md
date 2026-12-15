@@ -131,8 +131,7 @@ Then edit:
 Ask the user whether they will host on Cloudflare Workers (the boilerplate is preconfigured for it). If they will **not** use Cloudflare, remove:
 
 - `./scripts/purgeCloudflareCache.js`
-- `./worker-configuration.d.ts`
-- `./wrangler.jsonc`
+- `./cloudflare.config.ts`
 - `./public/_headers`
 - `./public/_redirects`
 
@@ -141,12 +140,12 @@ Then edit `./astro.config.ts` and remove:
 - `import cloudflare from '@astrojs/cloudflare';`
 - the `adapter: cloudflare({ (...) })` block
 
-Edit `./package.json` and remove the `purge:cloudflare` script.
+Edit `./package.json`: remove `deploy`, `purge:cloudflare`, and `generate-types`, and reduce `check:type` to `tsc --noEmit`. Remove `.cloudflare/types/index.d.ts` and `.cloudflare/output` from `./tsconfig.json`. Keep `@cloudflare/build-output-utils` for the shared postbuild scripts, which fall back to `dist/` without `cloudflare.config.ts`.
 
 Finally, uninstall the dependencies:
 
 ```bash
-npm un @astrojs/cloudflare wrangler
+npm un @astrojs/cloudflare cf
 ```
 
 ## Step 8 - Adjust .gitignore to used package manager

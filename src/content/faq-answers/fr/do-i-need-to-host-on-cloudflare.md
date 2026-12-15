@@ -8,7 +8,7 @@ category: 'technical'
 
 **Non, vous êtes libre d'héberger Stardrive où vous voulez.**
 
-Nous recommandons Cloudflare parce qu'Astro et Stardrive sont optimisés pour leur plateforme Workers, et le `wrangler.jsonc` ainsi que le script de purge du cache que nous incluons rendent cette configuration particulièrement fluide.
+Nous recommandons Cloudflare parce qu'Astro et Stardrive sont optimisés pour leur plateforme Workers, et le `cloudflare.config.ts` ainsi que le script de purge du cache que nous incluons rendent cette configuration particulièrement fluide.
 
 Comme Astro est un framework frontend qui compile vers des assets statiques (avec un rendu côté serveur à la demande en option), vous pouvez déployer sur Vercel, Netlify, Cloudflare, GitHub Pages, votre propre serveur, ou tout autre hébergeur statique.
 

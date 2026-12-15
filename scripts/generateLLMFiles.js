@@ -18,14 +18,11 @@ import fs from 'fs-extra';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { buildAssetsDir as distDir } from './buildAssets.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
-// The Cloudflare adapter places static assets under dist/client/; fall back
-// to dist/ for plain static builds.
-const _distBase = path.join(rootDir, 'dist');
-const distDir = fs.existsSync(path.join(_distBase, 'client')) ? path.join(_distBase, 'client') : _distBase;
 const contentDir = path.join(rootDir, 'src', 'content');
 
 console.log('🚀 Starting llms.txt generation...');
@@ -461,7 +458,7 @@ async function generateLLMFiles() {
 
   // Discover pages
   const distPages = getDistPages(config);
-  console.log(`📄 Found ${distPages.length} HTML pages in /dist`);
+  console.log(`📄 Found ${distPages.length} HTML pages in the build assets`);
 
   // Discover collections
   const articleItems = scanCollectionDir(path.join(contentDir, 'articles'), defaultLocale);

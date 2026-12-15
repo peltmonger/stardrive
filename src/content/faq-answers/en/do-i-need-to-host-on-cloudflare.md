@@ -8,7 +8,7 @@ category: 'technical'
 
 **No, you are free to host Stardrive wherever you want.**
 
-We recommend Cloudflare because Astro and Stardrive are optimized for their Workers platform, and our included `wrangler.jsonc` plus cache-purge script make that setup particularly smooth.
+We recommend Cloudflare because Astro and Stardrive are optimized for their Workers platform, and our included `cloudflare.config.ts` plus cache-purge script make that setup particularly smooth.
 
 Since Astro is a frontend framework that compiles to static assets (with optional on-demand server-side rendering), you can deploy to Vercel, Netlify, Cloudflare, GitHub Pages, your own server, or any other static host.
 

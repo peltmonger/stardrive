@@ -164,7 +164,7 @@ const t = useTranslations(locale);
     <Step number={10} title="Prepara el despliegue">
       <p>
         En Cloudflare, ajusta <code>_headers</code> y <code>_redirects</code> en <code>./public/</code> y el
-        <code>wrangler.jsonc</code>, y enlaza tu repositorio con un Worker. En migraciones, mapea las rutas antiguas en <code>_redirects</code>. ¿No usas Cloudflare? Configura tu hosting en consecuencia.
+        <code>cloudflare.config.ts</code>, y enlaza tu repositorio con un Worker. En migraciones, mapea las rutas antiguas en <code>_redirects</code>. ¿No usas Cloudflare? Configura tu hosting en consecuencia.
       </p>
       <Callout variant="recommend" title="Purga de caché en Cloudflare">
         <p>

@@ -6,6 +6,7 @@ import sharp from 'sharp';
 import fs from 'fs-extra';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildAssetsDir } from './buildAssets.js';
 
 // Needed to handle __dirname in ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -43,7 +44,7 @@ const processImages = async (srcDir, outDir) => {
 
 const processSocialImages = async () => {
   const srcDir = path.join(__dirname, '../src/images/content');
-  const outDir = path.join(__dirname, '../dist/images/content'); // which would merge with the `public` folder in the root of the project, so that the images are available at /images/content/og_*.jpg and /images/content/x_*.jpg
+  const outDir = path.join(buildAssetsDir, 'images/content'); // Served under /images/content/og_*.jpg and /images/content/x_*.jpg.
   await processImages(srcDir, outDir);
   // find sub directories
   const subDirs = (await fs.readdir(srcDir, { withFileTypes: true })).filter((dirent) => dirent.isDirectory()).map((dirent) => dirent.name);
@@ -58,4 +59,4 @@ const processSocialImages = async () => {
 };
 
 // run
-processSocialImages();
+await processSocialImages();

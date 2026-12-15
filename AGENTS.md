@@ -79,7 +79,7 @@ Consult these guides before working on related tasks:
 - TailwindCSS
 - ESLint
 - Prettier
-- Cloudflare Workers with Wrangler (prepared - might have been already dropped when you process this information here)
+- Cloudflare Workers with `cf` and `cloudflare.config.ts` (optional; check whether the project still uses them)
 - Additional things that got added after the initial setup of this project
 
 ## General guidelines

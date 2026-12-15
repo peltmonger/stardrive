@@ -1,13 +1,22 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
+import { buildAssetsDir as clientDir } from './buildAssets.js';
 
-const clientDir = resolve('dist/client');
 const readArtifact = (path) => readFileSync(resolve(clientDir, path), 'utf8');
 
 const llms = readArtifact('llms.txt');
 assert.match(llms, /^# .+/m, 'llms.txt must contain a title');
 assert.match(llms, /^## Pages$/m, 'llms.txt must contain a pages section');
+
+const socialImageDir = resolve(clientDir, 'images/content');
+const socialImages = readdirSync(socialImageDir, { recursive: true });
+for (const prefix of ['og_', 'x_']) {
+  assert.ok(
+    socialImages.some((path) => basename(path).startsWith(prefix) && path.endsWith('.jpg')),
+    `Build assets must contain ${prefix} social images`,
+  );
+}
 
 const sitemap = readArtifact('sitemap-index.xml');
 assert.match(sitemap, /<sitemapindex\b/, 'sitemap-index.xml must contain a sitemap index');
