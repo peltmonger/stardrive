@@ -166,7 +166,7 @@ const t = useTranslations(locale);
     <Step number={10} title="Préparez le déploiement">
       <p>
         Sur Cloudflare, ajustez <code>_headers</code> et <code>_redirects</code> dans <code>./public/</code> ainsi que le
-        <code>wrangler.jsonc</code>, puis reliez votre dépôt à un Worker. Pour les migrations, mappez les anciens chemins dans <code>_redirects</code>. Pas sur Cloudflare ? Configurez votre hébergeur en conséquence.
+        <code>cloudflare.config.ts</code>, puis reliez votre dépôt à un Worker. Pour les migrations, mappez les anciens chemins dans <code>_redirects</code>. Pas sur Cloudflare ? Configurez votre hébergeur en conséquence.
       </p>
       <Callout variant="recommend" title="Purge du cache sur Cloudflare">
         <p>

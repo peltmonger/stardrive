@@ -165,7 +165,7 @@ const t = useTranslations(locale);
     <Step number={10} title="Deployment vorbereiten">
       <p>
         Auf Cloudflare passt du <code>_headers</code> und <code>_redirects</code> in <code>./public/</code> sowie die
-        <code>wrangler.jsonc</code> an und verknüpfst dein Repository mit einem Worker. Bei Migrationen mappst du alte Pfade in <code>_redirects</code>. Nicht auf Cloudflare? Konfiguriere deinen Host entsprechend.
+        <code>cloudflare.config.ts</code> an und verknüpfst dein Repository mit einem Worker. Bei Migrationen mappst du alte Pfade in <code>_redirects</code>. Nicht auf Cloudflare? Konfiguriere deinen Host entsprechend.
       </p>
       <Callout variant="recommend" title="Cache-Purging auf Cloudflare">
         <p>

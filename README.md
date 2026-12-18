@@ -195,8 +195,7 @@ Adjust this based on your project, personal taste, and coding guidelines!
 ├── expressive-code-themes.mjs   # Shared light/dark code themes for Node and Astro
 ├── eslint.config.mjs            # ESLint rules
 ├── tsconfig.json                # TypeScript config
-├── wrangler.jsonc               # Cloudflare Worker deployment config
-├── worker-configuration.d.ts    # Auto-generated Cloudflare Worker types
+├── cloudflare.config.ts         # Cloudflare Worker deployment config
 ├── package.json                 # Defining the project and its dependencies
 ├── AGENTS.md                    # Entry point and general guidance for AI agents
 │
@@ -358,7 +357,7 @@ We have created a step by step guide, so you do not miss anything.
 20. Review [`public/.well-known/agent-skills`](./public/.well-known/agent-skills). It advertises a Stardrive-specific skill on the boilerplate website; replace it with skills your project genuinely publishes, or remove it. If you edit a skill artifact, update its SHA-256 digest in `index.json`.
 21. Adjust the [`_headers`](./public/_headers) and [`_redirects`](./public/_redirects) files - only if on Cloudflare. Check their [documentation](https://developers.cloudflare.com/workers/static-assets/). The homepage `Link` header advertises `/llms.txt` for agent discovery; preserve it or point it to another useful machine-readable resource. Configure an equivalent response header at your host if you are not using Cloudflare.
     If your project is a migration from an existing website, when using Cloudflare, adjust ./public/\_redirects to redirect old paths to the new structure. If not using Cloudlfare, set up your hosting setup accordingly.
-22. Prepare for deployment. If going with Cloudflare, you can use the integrated wrangler/worker config. Adjust the [wrangler.jsonc](./wrangler.jsonc) to your needs and link your (usually) GitHub repository with a Cloudflare worker. Set environment variables for `CF_PURGE_API_KEY` and `CF_PURGE_ZONE_ID` and set `npm run purge:cloudflare` as command after build to clean the cache on each deployment. If you do this, you should consider setting up a rule on Cloudflare to cache all requests and not only static files. Also mind to activate Media > Images > Transformations in the Cloudflare dashboard for your Zone/Worker!
+22. Prepare for deployment. For Cloudflare Workers, adjust [cloudflare.config.ts](./cloudflare.config.ts). For Workers Builds, link your repository to a Worker and set the build command to `npm run build` and the deploy command to `npm run deploy`. The deploy command uploads the existing `.cloudflare/output` build rather than rebuilding, so it includes the generated `llms.txt` and social images. To build for the separate development Worker, use `npm run build -- --mode dev`; deployment uses the Worker name recorded at build time. For cache purging, set `CF_PURGE_API_KEY` and `CF_PURGE_ZONE_ID` and run `npm run purge:cloudflare` after deployment. Enable Media > Images > Transformations for your Cloudflare zone if you use the configured Cloudflare image service.
     > **⚠️ Important:** Disable **Speed Brain** in your Cloudflare dashboard (Speed → Optimization → Speed Brain). Stardrive (like Astro in general) ships with its own [prefetching logic](https://docs.astro.build/en/guides/prefetch/) that conflicts with Cloudflare's Speed Brain, which can cause double-fetches, stale content, or broken navigation. Keep it off for any zone/worker serving an Astro site.
 
 <br />
