@@ -2,6 +2,15 @@
 
 ## Version 1
 
+### 1.7
+
+- Upgraded to Astro 7.5 and raised the minimum supported Node.js versions to 22.24.0, 24.24.0, and 26.15.1 on their respective release lines.
+- Migrated to Cloudflare adapter 15 and replaced `wrangler.jsonc` with `cloudflare.config.ts`. The new `npm run deploy` command uploads the existing build, including generated social images and `llms.txt`.
+- Fixed pnpm builds and added a pnpm build check to CI.
+- Updated the integration example to compile Markdown during content sync while still rendering pages on demand.
+- Fixed header logo sizing and mobile blog images, and prevented uBlock Origin from hiding social sharing buttons.
+- Added more sites to the example showcase.
+
 ### 1.6
 
 - Upgraded the Astro and Cloudflare runtime chain, Add to Calendar Button, and the remaining project dependencies.
