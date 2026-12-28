@@ -20,8 +20,14 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Install dependencies
         run: npm ci
-      - name: Check
-        run: npm run check
+      - name: Check Astro components
+        run: npm run check:astro
+      - name: Check TypeScript
+        run: npm run check:type
+      - name: Lint
+        run: npm run check:eslint
+      - name: Check formatting
+        run: npm run check:prettier
       - name: Build
         run: npm run build
       - name: Verify generated artifacts
