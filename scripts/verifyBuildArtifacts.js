@@ -21,7 +21,10 @@ for (const locale of ['', 'de', 'es', 'fr']) {
     const xml = readArtifact(feed.slice(1));
     assert.match(xml, /<rss\b[^>]*>\s*<channel>/, `${feed} must contain an RSS channel`);
     const dates = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => Date.parse(item.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1]));
-    assert.ok(dates.every((date, index) => Number.isFinite(date) && (index === 0 || dates[index - 1] >= date)), `${feed} must list items newest first by pubDate`);
+    assert.ok(
+      dates.every((date, index) => Number.isFinite(date) && (index === 0 || dates[index - 1] >= date)),
+      `${feed} must list items newest first by pubDate`,
+    );
   }
 }
 
