@@ -17,6 +17,8 @@ const robots = Astro.props.robots || themeConfig.robots || "noindex, nofollow";
 
 const canonical = externalCanonical || getCleanLocaleUrl(Astro.url, locale);
 const t = useTranslations(locale);
+const rssRoutes = import.meta.glob('/src/pages/**/rss.xml.js');
+const rssRoute = locale === themeConfig.i18n.defaultLocale ? '/src/pages/rss.xml.js' : '/src/pages/[lang]/rss.xml.js';
 ---
 
 <!-- theme init: runs synchronously before first paint to prevent flash -->
@@ -54,5 +56,5 @@ const t = useTranslations(locale);
 <meta name="robots" content={robots} />
 <!-- urls -->
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={t('rss.title')} href={getLocaleUrl('rss.xml', locale)} />
+{rssRoute in rssRoutes && <link rel="alternate" type="application/rss+xml" title={t('rss.title')} href={getLocaleUrl('rss.xml', locale)} />}
 {!isError ? <link rel="canonical" href={canonical} /> : ''}
