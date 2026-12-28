@@ -18,6 +18,7 @@ export async function GET(context) {
     // only show articles that are not drafts and mind locale
     return !data.draft && id.startsWith(locale + '/');
   });
+  articles.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
   return rss({
     title: t('rss.title'),
     description: t('rss.description'),
