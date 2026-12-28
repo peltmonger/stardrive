@@ -9,7 +9,11 @@ for (const locale of ['', 'de', 'es', 'fr']) {
   const feed = `/${locale ? `${locale}/` : ''}rss.xml`;
   const head = readArtifact(`${locale || 'index'}.html`).split('</head>', 1)[0];
   const links = [...head.matchAll(/<link\b(?=[^>]*\brel="alternate")(?=[^>]*\btype="application\/rss\+xml")[^>]*>/gi)];
-  assert.deepEqual(links.map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1]), [feed], `${locale || 'en'} must advertise exactly its own RSS feed`);
+  assert.deepEqual(
+    links.map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1]),
+    [feed],
+    `${locale || 'en'} must advertise exactly its own RSS feed`,
+  );
   assert.match(readArtifact(feed.slice(1)), /<rss\b[^>]*>\s*<channel>/, `${feed} must contain an RSS channel`);
 }
 
