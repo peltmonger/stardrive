@@ -64,6 +64,8 @@ Ask the user whether they want to keep the blog (built on Astro's content collec
 - `./scripts/processSocialImages.js`
 - `./public/data/articles`
 
+Remove the RSS autodiscovery link from `./src/components/head/base.astro` too, so pages do not advertise the removed feed. Remove the `useTranslations` and `getLocaleUrl` imports and the `t` binding if no longer used there.
+
 Then uninstall the package "reading-time": `npm un reading-time` (with npm as package manager).
 
 Then edit:

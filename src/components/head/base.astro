@@ -1,5 +1,5 @@
 ---
-import { getCleanLocaleUrl } from "@utils/i18n";
+import { getCleanLocaleUrl, getLocaleUrl, useTranslations } from '@utils/i18n';
 import { themeConfig } from '~/theme.config';
 import { THEME_INIT_SCRIPT } from '@utils/themeSwitch';
 
@@ -16,6 +16,7 @@ const { locale, title, description, isError, externalCanonical } = Astro.props a
 const robots = Astro.props.robots || themeConfig.robots || "noindex, nofollow";
 
 const canonical = externalCanonical || getCleanLocaleUrl(Astro.url, locale);
+const t = useTranslations(locale);
 ---
 
 <!-- theme init: runs synchronously before first paint to prevent flash -->
@@ -53,4 +54,5 @@ const canonical = externalCanonical || getCleanLocaleUrl(Astro.url, locale);
 <meta name="robots" content={robots} />
 <!-- urls -->
 <link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={t('rss.title')} href={getLocaleUrl('rss.xml', locale)} />
 {!isError ? <link rel="canonical" href={canonical} /> : ''}
