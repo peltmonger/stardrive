@@ -1,6 +1,6 @@
 {
   "name": "stardrive",
-  "version": "1.7.7",
+  "version": "1.7.8",
   "stardriveVersion": "1.7.7",
   "private": true,
   "description": "The Astro boilerplate to create super stable and fast websites in the AI age",

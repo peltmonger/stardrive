@@ -1,9 +1,26 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { buildAssetsDir as clientDir } from './buildAssets.js';
 
 const readArtifact = (path) => readFileSync(resolve(clientDir, path), 'utf8');
+const withoutRss = process.argv.includes('--without-rss');
+
+for (const locale of ['', 'de', 'es', 'fr']) {
+  const feed = `/${locale ? `${locale}/` : ''}rss.xml`;
+  const head = readArtifact(`${locale || 'index'}.html`).split('</head>', 1)[0];
+  const links = [...head.matchAll(/<link\b(?=[^>]*\brel="alternate")(?=[^>]*\btype="application\/rss\+xml")[^>]*>/gi)];
+  assert.deepEqual(
+    links.map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1]),
+    withoutRss ? [] : [feed],
+    `${locale || 'en'} must ${withoutRss ? 'not advertise RSS' : 'advertise exactly its own RSS feed'}`,
+  );
+  if (withoutRss) {
+    assert.ok(!existsSync(resolve(clientDir, feed.slice(1))), `${feed} must not be generated`);
+  } else {
+    assert.match(readArtifact(feed.slice(1)), /<rss\b[^>]*>\s*<channel>/, `${feed} must contain an RSS channel`);
+  }
+}
 
 const llms = readArtifact('llms.txt');
 assert.match(llms, /^# .+/m, 'llms.txt must contain a title');

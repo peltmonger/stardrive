@@ -20,12 +20,25 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Install dependencies
         run: npm ci
-      - name: Check
-        run: npm run check
+      - name: Check Astro components
+        run: npm run check:astro
+      - name: Check TypeScript
+        run: npm run check:type
+      - name: Lint
+        run: npm run check:eslint
+      - name: Check formatting
+        run: npm run check:prettier
       - name: Build
         run: npm run build
       - name: Verify generated artifacts
         run: npm run check:artifacts
+      - name: Verify RSS autodiscovery with the feed routes removed
+        if: matrix.node-version == '24.24.0'
+        run: |
+          mv src/pages/rss.xml.js "$RUNNER_TEMP/rss-default.xml.js"
+          mv 'src/pages/[lang]/rss.xml.js' "$RUNNER_TEMP/rss-localized.xml.js"
+          npm run build
+          npm run check:artifacts -- --without-rss
 
   pnpm-build:
     name: Build with pnpm

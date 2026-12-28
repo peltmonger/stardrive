@@ -64,6 +64,8 @@ Ask the user whether they want to keep the blog (built on Astro's content collec
 - `./scripts/processSocialImages.js`
 - `./public/data/articles`
 
+The shared head stops advertising RSS automatically once the feed routes are removed.
+
 Then uninstall the package "reading-time": `npm un reading-time` (with npm as package manager).
 
 Then edit:
