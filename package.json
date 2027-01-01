@@ -82,7 +82,7 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/ts-plugin": "^1.11.1",
-    "@cloudflare/build-output-utils": "^1.0.4",
+    "@cloudflare/build-output-utils": "^1.0.5",
     "@emnapi/runtime": "1.11.3",
     "@eslint/js": "^10.0.1",
     "@expressive-code/plugin-line-numbers": "^0.44.4",
